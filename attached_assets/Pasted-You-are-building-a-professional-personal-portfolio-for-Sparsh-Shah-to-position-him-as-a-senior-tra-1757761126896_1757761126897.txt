@@ -1,0 +1,117 @@
+You are building a professional personal portfolio for “Sparsh Shah” to position him as a senior-track Software Engineer (3+ years), strong in backend (Java/Spring Boot), data, and cloud-native systems.
+
+### Build requirements
+- Framework: Astro + MDX + Tailwind CSS + shadcn/ui components. If Astro is not available, use Next.js (App Router) with MDX and shadcn.
+- Pages: Home, Projects, Experience, Writing, About, Contact.
+- Components: sticky Navbar, Footer, ProjectCard, Timeline, TechBadge, BlogList, ContactForm (with server function storing submissions; if email isn’t configured, persist to a JSON/kv store and show success to user).
+- Design system:
+  - Light/dark theme toggle, accessible color contrast.
+  - Typography: Inter for UI text, JetBrains Mono for code snippets.
+  - Color tokens: primary indigo, accents slate. Subtle motion (hover/scroll reveals).
+- Content model: Read data from /content/site.json and /content/projects/*.mdx and /content/writing/*.mdx.
+- SEO: meta tags, OpenGraph/Twitter cards, dynamic OG image endpoint per page, sitemap.xml, robots.txt, JSON-LD (Person + WebSite + Article for posts).
+- Performance: image optimization, prefetch internal links, compression, lazy-load images.
+- Analytics: add a simple toggleable integration placeholder (e.g., Umami/Plausible), disabled by default.
+- Testing: generate minimal Playwright/Vitest checks for header/nav routes. Enable Agent 3 “App Testing” and fix issues it finds.
+- DX: README with run/build/deploy steps (Replit), content instructions, and how to add a new project/post.
+- Deployment: prepare for Replit Deployments (Autoscale). Add notes for mapping a custom domain later.
+
+### Information architecture & copy
+Use the JSON below for all copy. Where a field is missing, draft concise, recruiter-friendly text (max 1–2 sentences each). Keep tone factual, crisp, impact-oriented.
+
+### Deliverables
+- A working app with all pages populated from the JSON, plus 2 sample blog posts and 3 project cards from the JSON.
+- Mobile-first, Lighthouse ≥ 95 for Performance/Best Practices/SEO on the demo build.
+- Checks: “npm run test” and “npm run e2e” succeed.
+
+### Additional requirement
+- Use `/public/profile.jpg` as my profile image.
+- On Home (hero section), display my profile photo in a circular/rounded card next to the headline.
+- On About page, display a slightly larger version of the photo with a short bio underneath.
+- Ensure the image is responsive, optimized, and has alt text: "Portrait of Sparsh Shah".
+- Add subtle hover animation (scale 1.02) only if reduced-motion is not set.
+
+### Content JSON (save as /content/site.json)
+{
+  "name": "Sparsh Shah",
+  "tagline": "Software Engineer II • Backend & Data • Spring Boot, Go, Postgres",
+  "location": "Noida, India",
+  "email": "sparshshah1090@gmail.com",
+  "social": {
+    "github": "https://github.com/Sparsh0499",
+    "linkedin": "https://www.linkedin.com/in/sparsh--shah/"
+  },
+  "hero": {
+    "headline": "I build reliable, high-throughput APIs and data pipelines.",
+    "subheadline": "Real-time geocoding, PostgreSQL craftsmanship, and production-grade Java at scale."
+  },
+  "highlights": [
+    "3+ years of experience in development, testing, maintenance, and deployment.",
+    "Professional programming experience specializing in Java and backend systems.",
+    "Strong analytical debugging skills with experience handling ad-hoc production issues.",
+    "Curious about solving problems at scale."
+  ],
+  "skills": [
+    "Java", "Spring Boot", "Go", "Python", "PostgreSQL", "Airflow",
+    "AWS", "Shell scripting", "Spark", "Data Structures & Algorithms", "Cloud-native"
+  ],
+  "experience": [
+    {
+      "title": "Software Engineer II",
+      "company": "Precisely",
+      "companyUrl": "https://www.precisely.com/",
+      "team": "Cloud-Native Team",
+      "teamUrl": "https://cloudnative.precisely.com/#/",
+      "period": "Jul 2022 – Present",
+      "bullets": [
+        "Owning a multi-pass, real-time geocoding REST API (Spring Boot).",
+        "Crafting and designing location-based solutions to help clients make better business decisions.",
+        "Mentoring and onboarding developers in solution development, debugging, and programming best practices."
+      ]
+    },
+    {
+      "title": "Software Engineer Intern",
+      "company": "Precisely",
+      "companyUrl": "https://www.precisely.com/",
+      "period": "Jan 2022 – Jun 2022",
+      "bullets": [
+        "Contributed to SaaS Platform Services in Go; built SendGrid templates for notifying 20+ clients.",
+        "CI/CD with GitLab: ~40% faster deploys and higher release frequency via testing and pipeline optimizations."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Realtime Geocoding API",
+      "stack": ["Java", "Spring Boot", "PostgreSQL", "Docker"],
+      "summary": "Productionized a pre-sales PoC into a scalable, monitored API for high-volume geocoding.",
+      "impact": "40% faster responses, 2× concurrency; robust error handling and observability."
+    },
+    {
+      "name": "Spatial Enrichment API Service",
+      "stack": ["Java", "Spring Boot", "DynamoDB", "Docker"],
+      "summary": "Location-based service with extensive spatial enrichment and inter-service communication.",
+      "impact": "High-precision geospatial data enrichment enabling real-time decision making."
+    },
+    {
+      "name": "Log4j → Log4j2 Migration",
+      "stack": ["Java", "Build tooling"],
+      "summary": "Patches across multiple client environments; compatibility and performance tested.",
+      "impact": "Hardened security posture and easier future upgrades."
+    }
+  ],
+  "writing_intro": "Occasional notes on Java backends, design patterns, and reliable API design.",
+  "contact": {
+    "blurb": "Open to collaborations, mentoring juniors, and backend consulting.",
+    "successMessage": "Thanks! I’ll get back within 48 hours."
+  }
+}
+
+### Follow-ups to perform automatically
+1) Generate 2 placeholder MDX posts (Java REST reliability; Postgres triggers best practices).
+2) Create OpenGraph image generation route so every project/post shares well on LinkedIn/X.
+3) Add a PDF button that opens my resume stored at /public/Sparsh_Shah_Resume.pdf.
+4) Add a JSON-LD Person schema on Home and Organization on the site root.
+5) Prepare Deployments (Autoscale) and include Custom Domains instructions in README.
+
+When done, run tests, show a quick Lighthouse report, and provide a summary of anything you fixed during App Testing.
