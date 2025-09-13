@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { ContactForm } from "@/components/ContactForm";
-import { Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -48,6 +48,11 @@ export default function Contact() {
                   <div className="flex items-center gap-3">
                     <MapPin className="h-5 w-5 text-muted-foreground" />
                     <span className="text-foreground">{siteData?.location}</span>
+                  </div>
+                  
+                  <div className="flex items-center gap-3">
+                    <Phone className="h-5 w-5 text-muted-foreground" />
+                    <span className="text-foreground">{siteData?.phone}</span>
                   </div>
                   
                   <Button
