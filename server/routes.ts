@@ -37,19 +37,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get contact submissions (for admin purposes)
-  app.get("/api/contact/submissions", async (req, res) => {
-    try {
-      const submissions = await storage.getContactSubmissions();
-      res.json(submissions);
-    } catch (error) {
-      console.error("Error fetching contact submissions:", error);
-      res.status(500).json({ 
-        success: false, 
-        message: "Internal server error" 
-      });
-    }
-  });
+  // REMOVED: Contact submissions endpoint for security
+  // Admin access to submissions should be implemented separately with proper authentication
 
   // Serve site content
   app.get("/api/site", async (req, res) => {
@@ -86,17 +75,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
             p.trim() && !p.startsWith('#') && !p.startsWith('*')
           ) || '';
           
+          // Parse date more robustly
+          let parsedDate = new Date();
+          if (dateMatch?.[1]) {
+            const dateStr = dateMatch[1];
+            const parsed = new Date(dateStr);
+            if (!isNaN(parsed.getTime())) {
+              parsedDate = parsed;
+            }
+          }
+          
           return {
             title: titleMatch?.[1] || slug,
             excerpt: firstParagraph.substring(0, 200) + (firstParagraph.length > 200 ? '...' : ''),
-            date: dateMatch?.[1] || 'Recent',
+            date: dateMatch?.[1] || parsedDate.toLocaleDateString(),
             slug,
-            readTime: Math.ceil(content.split(' ').length / 200) + ' min read'
+            readTime: Math.ceil(content.split(' ').length / 200) + ' min read',
+            sortDate: parsedDate
           };
         })
       );
       
-      res.json(posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()));
+      res.json(posts.sort((a, b) => b.sortDate.getTime() - a.sortDate.getTime()).map(({ sortDate, ...post }) => post));
     } catch (error) {
       console.error("Error loading blog posts:", error);
       res.status(500).json({ 
