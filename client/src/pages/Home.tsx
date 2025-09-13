@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { TechBadge } from "@/components/TechBadge";
 import { ProjectCard } from "@/components/ProjectCard";
 import { BlogList } from "@/components/BlogList";
+import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Code, Database, Cloud } from "lucide-react";
 import { Link } from "wouter";
@@ -27,11 +28,11 @@ const mockBlogPosts = [
 
 export default function Home() {
   const { data: siteData } = useQuery({
-    queryKey: ['/content/site.json'],
-    queryFn: async () => {
-      const response = await fetch('/content/site.json');
-      return response.json();
-    },
+    queryKey: ['/api/site'],
+  });
+
+  const { data: blogPosts } = useQuery({
+    queryKey: ['/api/blog'],
   });
 
   if (!siteData) {
@@ -42,9 +43,42 @@ export default function Home() {
     );
   }
 
+  // Generate JSON-LD for Person schema
+  const personJsonLd = siteData ? {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": siteData.name,
+    "url": window.location.origin,
+    "jobTitle": "Software Engineer II",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Precisely"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": siteData.location
+    },
+    "email": siteData.email,
+    "sameAs": [
+      siteData.social.github,
+      siteData.social.linkedin
+    ],
+    "description": siteData.hero.headline,
+    "image": `${window.location.origin}/profile.jpg`,
+    "knowsAbout": siteData.skills
+  } : null;
+
   return (
     <div className="min-h-screen">
-      <Hero siteData={siteData} />
+      <SEO
+        title={`${siteData?.name} - ${siteData?.tagline}`}
+        description={`${siteData?.hero.headline} ${siteData?.hero.subheadline}`}
+        type="profile"
+        image={`${window.location.origin}/profile.jpg`}
+        url={window.location.href}
+        jsonLd={personJsonLd}
+      />
+      <Hero siteData={siteData!} />
 
       {/* Highlights Section */}
       <section className="py-20 bg-muted/30">
@@ -52,7 +86,7 @@ export default function Home() {
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold mb-4">What I Bring</h2>
             <p className="text-xl text-muted-foreground">
-              {siteData.writing_intro}
+              {siteData?.writing_intro}
             </p>
           </div>
 
@@ -89,7 +123,7 @@ export default function Home() {
           <div className="space-y-8">
             <h3 className="text-2xl font-semibold text-center">Core Strengths</h3>
             <ul className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
-              {siteData.highlights.map((highlight: string, index: number) => (
+              {siteData?.highlights?.map((highlight: string, index: number) => (
                 <li key={index} className="flex items-start gap-3 p-4 bg-background rounded-lg">
                   <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0" />
                   <span className="text-foreground">{highlight}</span>
@@ -101,7 +135,7 @@ export default function Home() {
           <div className="mt-16">
             <h3 className="text-2xl font-semibold text-center mb-8">Technical Skills</h3>
             <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
-              {siteData.skills.map((skill: string) => (
+              {siteData?.skills?.map((skill: string) => (
                 <TechBadge key={skill} tech={skill} variant="outline" />
               ))}
             </div>
@@ -120,7 +154,7 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {siteData.projects.slice(0, 3).map((project: any, index: number) => (
+            {siteData?.projects?.slice(0, 3).map((project: any, index: number) => (
               <ProjectCard key={index} project={project} />
             ))}
           </div>
@@ -142,12 +176,12 @@ export default function Home() {
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold mb-4">Recent Writing</h2>
             <p className="text-xl text-muted-foreground">
-              {siteData.writing_intro}
+              {siteData?.writing_intro}
             </p>
           </div>
 
           <div className="max-w-4xl mx-auto">
-            <BlogList posts={mockBlogPosts} />
+            <BlogList posts={blogPosts || mockBlogPosts} />
           </div>
         </div>
       </section>

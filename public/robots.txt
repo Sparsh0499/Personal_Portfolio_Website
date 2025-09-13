@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sparsh-shah-portfolio.replit.app/sitemap.xml

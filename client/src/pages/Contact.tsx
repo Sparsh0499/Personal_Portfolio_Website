@@ -6,11 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export default function Contact() {
   const { data: siteData } = useQuery({
-    queryKey: ['/content/site.json'],
-    queryFn: async () => {
-      const response = await fetch('/content/site.json');
-      return response.json();
-    },
+    queryKey: ['/api/site'],
   });
 
   const handleSocialClick = (platform: string, url: string) => {
@@ -37,7 +33,7 @@ export default function Contact() {
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold mb-4">Get in Touch</h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            {siteData.contact.blurb}
+            {siteData?.contact?.blurb}
           </p>
         </div>
 
@@ -51,17 +47,17 @@ export default function Contact() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <MapPin className="h-5 w-5 text-muted-foreground" />
-                    <span className="text-foreground">{siteData.location}</span>
+                    <span className="text-foreground">{siteData?.location}</span>
                   </div>
                   
                   <Button
                     variant="ghost"
                     className="w-full justify-start p-0 h-auto hover-elevate"
-                    onClick={() => handleEmailClick(siteData.email)}
+                    onClick={() => handleEmailClick(siteData?.email!)}
                     data-testid="button-direct-email"
                   >
                     <Mail className="h-5 w-5 text-muted-foreground mr-3" />
-                    <span className="text-foreground">{siteData.email}</span>
+                    <span className="text-foreground">{siteData?.email}</span>
                   </Button>
                 </div>
 
@@ -71,7 +67,7 @@ export default function Contact() {
                     <Button
                       variant="outline"
                       size="icon"
-                      onClick={() => handleSocialClick("GitHub", siteData.social.github)}
+                      onClick={() => handleSocialClick("GitHub", siteData?.social?.github!)}
                       data-testid="button-contact-github"
                       className="hover-elevate"
                     >
@@ -80,7 +76,7 @@ export default function Contact() {
                     <Button
                       variant="outline"
                       size="icon"
-                      onClick={() => handleSocialClick("LinkedIn", siteData.social.linkedin)}
+                      onClick={() => handleSocialClick("LinkedIn", siteData?.social?.linkedin!)}
                       data-testid="button-contact-linkedin"
                       className="hover-elevate"
                     >
@@ -104,7 +100,7 @@ export default function Contact() {
 
           {/* Contact Form */}
           <div className="lg:col-span-2">
-            <ContactForm successMessage={siteData.contact.successMessage} />
+            <ContactForm successMessage={siteData?.contact?.successMessage || 'Thanks! I\'ll get back within 48 hours.'} />
           </div>
         </div>
       </div>

@@ -3,11 +3,7 @@ import { Timeline } from "@/components/Timeline";
 
 export default function Experience() {
   const { data: siteData } = useQuery({
-    queryKey: ['/content/site.json'],
-    queryFn: async () => {
-      const response = await fetch('/content/site.json');
-      return response.json();
-    },
+    queryKey: ['/api/site'],
   });
 
   if (!siteData) {
@@ -28,7 +24,7 @@ export default function Experience() {
           </p>
         </div>
 
-        <Timeline experiences={siteData.experience} />
+        <Timeline experiences={siteData?.experience || []} />
       </div>
     </div>
   );

@@ -8,6 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -36,16 +38,26 @@ export function ContactForm({ successMessage }: ContactFormProps) {
     },
   });
 
+  const queryClient = useQueryClient();
+
+  const contactMutation = useMutation({
+    mutationFn: async (data: ContactFormData) => {
+      return apiRequest("POST", "/api/contact", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/contact/submissions"] });
+      setIsSubmitted(true);
+      form.reset();
+    },
+    onError: (error: any) => {
+      console.error("Contact form submission error:", error);
+      // You could show an error message here
+    },
+  });
+
   const onSubmit = async (data: ContactFormData) => {
     console.log("Contact form submitted:", data);
-    setIsSubmitting(true);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    form.reset();
+    contactMutation.mutate(data);
   };
 
   if (isSubmitted) {
@@ -161,11 +173,11 @@ export function ContactForm({ successMessage }: ContactFormProps) {
 
             <Button
               type="submit"
-              disabled={isSubmitting}
+              disabled={contactMutation.isPending}
               className="w-full hover-elevate active-elevate-2"
               data-testid="button-submit-contact"
             >
-              {isSubmitting ? (
+              {contactMutation.isPending ? (
                 "Sending..."
               ) : (
                 <>

@@ -5,11 +5,7 @@ import { Button } from "@/components/ui/button";
 
 export default function About() {
   const { data: siteData } = useQuery({
-    queryKey: ['/content/site.json'],
-    queryFn: async () => {
-      const response = await fetch('/content/site.json');
-      return response.json();
-    },
+    queryKey: ['/api/site'],
   });
 
   const handleResumeDownload = () => {
@@ -47,12 +43,12 @@ export default function About() {
                 />
               </div>
               
-              <h1 className="text-3xl font-bold mb-2">{siteData.name}</h1>
-              <p className="text-xl text-muted-foreground mb-4">{siteData.tagline}</p>
+              <h1 className="text-3xl font-bold mb-2">{siteData?.name}</h1>
+              <p className="text-xl text-muted-foreground mb-4">{siteData?.tagline}</p>
               
               <div className="flex items-center justify-center lg:justify-start gap-2 text-muted-foreground mb-6">
                 <MapPin className="h-4 w-4" />
-                <span>{siteData.location}</span>
+                <span>{siteData?.location}</span>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3">
@@ -108,7 +104,7 @@ export default function About() {
             <section>
               <h2 className="text-2xl font-bold mb-6">Core Strengths</h2>
               <div className="space-y-4">
-                {siteData.highlights.map((highlight: string, index: number) => (
+                {siteData?.highlights?.map((highlight: string, index: number) => (
                   <div key={index} className="flex items-start gap-3 p-4 bg-muted/30 rounded-lg">
                     <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0" />
                     <span className="text-foreground">{highlight}</span>

@@ -3,11 +3,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 
 export default function Projects() {
   const { data: siteData } = useQuery({
-    queryKey: ['/content/site.json'],
-    queryFn: async () => {
-      const response = await fetch('/content/site.json');
-      return response.json();
-    },
+    queryKey: ['/api/site'],
   });
 
   if (!siteData) {
@@ -30,7 +26,7 @@ export default function Projects() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {siteData.projects.map((project: any, index: number) => (
+          {siteData?.projects?.map((project: any, index: number) => (
             <ProjectCard key={index} project={project} />
           ))}
         </div>

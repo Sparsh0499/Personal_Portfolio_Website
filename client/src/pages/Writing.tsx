@@ -21,11 +21,11 @@ const mockPosts = [
 
 export default function Writing() {
   const { data: siteData } = useQuery({
-    queryKey: ['/content/site.json'],
-    queryFn: async () => {
-      const response = await fetch('/content/site.json');
-      return response.json();
-    },
+    queryKey: ['/api/site'],
+  });
+
+  const { data: blogPosts } = useQuery({
+    queryKey: ['/api/blog'],
   });
 
   if (!siteData) {
@@ -42,11 +42,11 @@ export default function Writing() {
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold mb-4">Writing</h1>
           <p className="text-xl text-muted-foreground">
-            {siteData.writing_intro}
+            {siteData?.writing_intro}
           </p>
         </div>
 
-        <BlogList posts={mockPosts} showAll={true} />
+        <BlogList posts={blogPosts || mockPosts} showAll={true} />
 
         {/* Coming Soon Section */}
         <div className="mt-20 pt-12 border-t text-center">
