@@ -4,8 +4,24 @@ import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
+type SiteData = {
+  name: string;
+  tagline: string;
+  location: string;
+  email: string;
+  phone?: string;
+  social: {
+    github: string;
+    linkedin: string;
+  };
+  contact: {
+    blurb: string;
+    successMessage: string;
+  };
+};
+
 export default function Contact() {
-  const { data: siteData } = useQuery({
+  const { data: siteData } = useQuery<SiteData>({
     queryKey: ['/api/site'],
   });
 
