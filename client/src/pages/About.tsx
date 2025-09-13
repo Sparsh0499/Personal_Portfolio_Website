@@ -9,12 +9,12 @@ export default function About() {
   });
 
   const handleResumeDownload = () => {
-    console.log("Resume download clicked");
+    // Open the resume in a new tab without logging to console
     window.open("/Sparsh_Shah_Resume.pdf", "_blank");
   };
 
   const handleEmailClick = () => {
-    console.log("Email clicked");
+    // Trigger a mailto link for contacting without logging to console
     window.location.href = `mailto:${siteData?.email}`;
   };
 

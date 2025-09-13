@@ -15,13 +15,13 @@ interface FooterProps {
 export function Footer({ siteData }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
-  const handleSocialClick = (platform: string, url: string) => {
-    console.log(`Footer ${platform} clicked`);
+  const handleSocialClick = (_platform: string, url: string) => {
+    // Open the requested social link in a new tab without logging to console
     window.open(url, "_blank");
   };
 
   const handleEmailClick = () => {
-    console.log("Footer email clicked");
+    // Trigger the mailto action without logging to console
     window.location.href = `mailto:${siteData.email}`;
   };
 

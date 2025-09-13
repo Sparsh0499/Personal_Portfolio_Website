@@ -18,12 +18,15 @@ export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => {
-    console.log("Mobile menu toggled");
-    setMobileMenuOpen(!mobileMenuOpen);
+    // Toggle the mobile navigation menu. Avoid console logging in production
+    setMobileMenuOpen((open) => !open);
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
+    <nav
+      className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b"
+      aria-label="Primary navigation"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link href="/" className="hover-elevate px-2 py-1 rounded-md" data-testid="link-home">
@@ -60,6 +63,7 @@ export function Navigation() {
               onClick={toggleMobileMenu}
               data-testid="button-mobile-menu"
               className="hover-elevate"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>

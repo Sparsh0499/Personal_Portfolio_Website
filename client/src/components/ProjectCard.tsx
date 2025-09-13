@@ -16,7 +16,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const handleLinkClick = (url: string, type: string) => {
-    console.log(`${type} link clicked: ${url}`);
+    // Open external links in a new tab without logging details in production
     window.open(url, "_blank");
   };
 

@@ -19,8 +19,8 @@ interface BlogListProps {
 export function BlogList({ posts, showAll = false }: BlogListProps) {
   const displayPosts = showAll ? posts : posts.slice(0, 2);
 
-  const handlePostClick = (slug: string) => {
-    console.log(`Blog post clicked: ${slug}`);
+  const handlePostClick = (_slug: string) => {
+    // Intentionally left blank.  In production we avoid logging internal events to the console.
   };
 
   return (

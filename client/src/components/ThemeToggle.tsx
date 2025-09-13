@@ -6,7 +6,7 @@ export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
 
   const toggleTheme = () => {
-    console.log("Theme toggle clicked");
+    // Switch between light and dark themes.  Avoid console logging in production
     setTheme(theme === "light" ? "dark" : "light");
   };
 

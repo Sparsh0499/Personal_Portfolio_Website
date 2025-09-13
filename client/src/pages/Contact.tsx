@@ -25,13 +25,13 @@ export default function Contact() {
     queryKey: ['/api/site'],
   });
 
-  const handleSocialClick = (platform: string, url: string) => {
-    console.log(`${platform} clicked`);
+  const handleSocialClick = (_platform: string, url: string) => {
+    // Open the social link in a new tab without logging to the console
     window.open(url, "_blank");
   };
 
   const handleEmailClick = (email: string) => {
-    console.log("Direct email clicked");
+    // Trigger a mailto link without logging to the console
     window.location.href = `mailto:${email}`;
   };
 

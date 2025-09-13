@@ -20,12 +20,12 @@ interface HeroProps {
 
 export function Hero({ siteData }: HeroProps) {
   const handleResumeDownload = () => {
-    console.log("Resume download clicked");
+    // Download the resume in a new tab without logging to the console
     window.open("/Sparsh_Shah_Resume.pdf", "_blank");
   };
 
-  const handleSocialClick = (platform: string, url: string) => {
-    console.log(`${platform} clicked`);
+  const handleSocialClick = (_platform: string, url: string) => {
+    // Open the social link in a new tab without logging to the console
     window.open(url, "_blank");
   };
 

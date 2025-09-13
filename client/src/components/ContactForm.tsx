@@ -26,7 +26,8 @@ interface ContactFormProps {
 
 export function ContactForm({ successMessage }: ContactFormProps) {
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  // Track any submission error message
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const form = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
@@ -48,15 +49,21 @@ export function ContactForm({ successMessage }: ContactFormProps) {
       queryClient.invalidateQueries({ queryKey: ["/api/contact/submissions"] });
       setIsSubmitted(true);
       form.reset();
+      setSubmitError(null);
     },
     onError: (error: any) => {
-      console.error("Contact form submission error:", error);
-      // You could show an error message here
+      // Capture the error for display.  Avoid logging sensitive details to the console in production
+      setSubmitError(
+        error?.response?.data?.message ||
+          error?.message ||
+          "Something went wrong. Please try again."
+      );
     },
   });
 
   const onSubmit = async (data: ContactFormData) => {
-    console.log("Contact form submitted:", data);
+    // Reset any previous error message
+    setSubmitError(null);
     contactMutation.mutate(data);
   };
 
@@ -96,6 +103,13 @@ export function ContactForm({ successMessage }: ContactFormProps) {
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            {/* Display submission error message if any */}
+            {submitError && (
+              <p className="text-destructive text-sm" role="alert" aria-live="polite">
+                {submitError}
+              </p>
+            )}
+
             <div className="grid sm:grid-cols-2 gap-4">
               <FormField
                 control={form.control}

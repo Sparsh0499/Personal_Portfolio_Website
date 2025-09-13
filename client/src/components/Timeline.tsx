@@ -17,8 +17,8 @@ interface TimelineProps {
 }
 
 export function Timeline({ experiences }: TimelineProps) {
-  const handleCompanyClick = (url: string, company: string) => {
-    console.log(`${company} link clicked`);
+  const handleCompanyClick = (url: string, _company: string) => {
+    // Open the company or team link in a new tab without logging to console
     window.open(url, "_blank");
   };
 

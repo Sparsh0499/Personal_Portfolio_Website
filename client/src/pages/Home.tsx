@@ -8,22 +8,24 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Code, Database, Cloud } from "lucide-react";
 import { Link } from "wouter";
 
-// todo: remove mock functionality - replace with actual data fetching
-const mockBlogPosts = [
+// Fallback placeholder posts.  These are used only if no blog data is available from the API.
+const fallbackPosts = [
   {
     title: "Building Reliable Java APIs: Lessons from Production",
-    excerpt: "After maintaining production APIs at scale for over two years, I've learned that reliability isn't just about writing correct code—it's about anticipating failures and designing systems that gracefully handle them.",
+    excerpt:
+      "After maintaining production APIs at scale for over two years, I've learned that reliability isn't just about writing correct code—it's about anticipating failures and designing systems that gracefully handle them.",
     date: "March 15, 2024",
     slug: "java-api-reliability",
-    readTime: "8 min read"
+    readTime: "8 min read",
   },
   {
     title: "PostgreSQL Triggers: Best Practices from the Trenches",
-    excerpt: "During my work on audit table implementation for a major client, I learned that PostgreSQL triggers are powerful tools—but with great power comes great responsibility.",
-    date: "February 8, 2024", 
+    excerpt:
+      "During my work on audit table implementation for a major client, I learned that PostgreSQL triggers are powerful tools—but with great power comes great responsibility.",
+    date: "February 8, 2024",
     slug: "postgres-triggers-best-practices",
-    readTime: "6 min read"
-  }
+    readTime: "6 min read",
+  },
 ];
 
 export default function Home() {
@@ -67,6 +69,9 @@ export default function Home() {
     "image": `${window.location.origin}/profile.jpg`,
     "knowsAbout": siteData.skills
   } : null;
+
+  // Determine which posts to display: use data from API when available
+  const posts = (blogPosts && blogPosts.length > 0 ? blogPosts : fallbackPosts) as any[];
 
   return (
     <div className="min-h-screen">
@@ -181,7 +186,7 @@ export default function Home() {
           </div>
 
           <div className="max-w-4xl mx-auto">
-            <BlogList posts={blogPosts || mockBlogPosts} />
+            <BlogList posts={posts} />
           </div>
         </div>
       </section>
