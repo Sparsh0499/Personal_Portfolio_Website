@@ -1,0 +1,74 @@
+{
+  "name": "Sparsh Shah",
+  "tagline": "Software Engineer II • Backend & Data • Spring Boot, Go, Postgres",
+  "location": "Noida, India",
+  "email": "sparshshah1090@gmail.com",
+  "social": {
+    "github": "https://github.com/Sparsh0499",
+    "linkedin": "https://www.linkedin.com/in/sparsh--shah/"
+  },
+  "hero": {
+    "headline": "I build reliable, high-throughput APIs and data pipelines.",
+    "subheadline": "Real-time geocoding, PostgreSQL craftsmanship, and production-grade Java at scale."
+  },
+  "highlights": [
+    "3+ years of experience in development, testing, maintenance, and deployment.",
+    "Professional programming experience specializing in Java and backend systems.",
+    "Strong analytical debugging skills with experience handling ad-hoc production issues.",
+    "Curious about solving problems at scale."
+  ],
+  "skills": [
+    "Java", "Spring Boot", "Go", "Python", "PostgreSQL", "Airflow",
+    "AWS", "Shell scripting", "Spark", "Data Structures & Algorithms", "Cloud-native"
+  ],
+  "experience": [
+    {
+      "title": "Software Engineer II",
+      "company": "Precisely",
+      "companyUrl": "https://www.precisely.com/",
+      "team": "Cloud-Native Team",
+      "teamUrl": "https://cloudnative.precisely.com/#/",
+      "period": "Jul 2022 – Present",
+      "bullets": [
+        "Owning a multi-pass, real-time geocoding REST API (Spring Boot).",
+        "Crafting and designing location-based solutions to help clients make better business decisions.",
+        "Mentoring and onboarding developers in solution development, debugging, and programming best practices."
+      ]
+    },
+    {
+      "title": "Software Engineer Intern",
+      "company": "Precisely",
+      "companyUrl": "https://www.precisely.com/",
+      "period": "Jan 2022 – Jun 2022",
+      "bullets": [
+        "Contributed to SaaS Platform Services in Go; built SendGrid templates for notifying 20+ clients.",
+        "CI/CD with GitLab: ~40% faster deploys and higher release frequency via testing and pipeline optimizations."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Realtime Geocoding API",
+      "stack": ["Java", "Spring Boot", "PostgreSQL", "Docker"],
+      "summary": "Productionized a pre-sales PoC into a scalable, monitored API for high-volume geocoding.",
+      "impact": "40% faster responses, 2× concurrency; robust error handling and observability."
+    },
+    {
+      "name": "Spatial Enrichment API Service",
+      "stack": ["Java", "Spring Boot", "DynamoDB", "Docker"],
+      "summary": "Location-based service with extensive spatial enrichment and inter-service communication.",
+      "impact": "High-precision geospatial data enrichment enabling real-time decision making."
+    },
+    {
+      "name": "Log4j → Log4j2 Migration",
+      "stack": ["Java", "Build tooling"],
+      "summary": "Patches across multiple client environments; compatibility and performance tested.",
+      "impact": "Hardened security posture and easier future upgrades."
+    }
+  ],
+  "writing_intro": "Occasional notes on Java backends, design patterns, and reliable API design.",
+  "contact": {
+    "blurb": "Open to collaborations, mentoring juniors, and backend consulting.",
+    "successMessage": "Thanks! I'll get back within 48 hours."
+  }
+}

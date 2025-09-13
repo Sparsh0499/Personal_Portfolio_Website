@@ -1,0 +1,125 @@
+# PostgreSQL Triggers: Best Practices from the Trenches
+
+*Posted on February 8, 2024*
+
+During my work on audit table implementation for a major client, I learned that PostgreSQL triggers are powerful tools—but with great power comes great responsibility.
+
+## When Triggers Make Sense
+
+Triggers are perfect for:
+- Audit logging (our primary use case)
+- Data validation that spans multiple tables  
+- Automatic timestamp updates
+- Maintaining derived data
+
+But they can become maintenance nightmares if not implemented thoughtfully.
+
+## The Audit Table Pattern
+
+We needed to track all changes to customer data across 20+ tables. Here's the pattern we developed:
+
+```sql
+-- Generic audit table structure
+CREATE TABLE audit_log (
+    id SERIAL PRIMARY KEY,
+    table_name VARCHAR(64) NOT NULL,
+    operation CHAR(1) NOT NULL,
+    row_id VARCHAR(255) NOT NULL,
+    old_values JSONB,
+    new_values JSONB,
+    changed_by VARCHAR(100),
+    changed_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Generic trigger function
+CREATE OR REPLACE FUNCTION audit_trigger_function()
+RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO audit_log (
+        table_name,
+        operation,
+        row_id,
+        old_values,
+        new_values,
+        changed_by
+    )
+    VALUES (
+        TG_TABLE_NAME,
+        TG_OP::text,
+        CASE 
+            WHEN TG_OP = 'DELETE' THEN OLD.id::text
+            ELSE NEW.id::text
+        END,
+        CASE WHEN TG_OP = 'DELETE' THEN row_to_json(OLD) END,
+        CASE WHEN TG_OP != 'DELETE' THEN row_to_json(NEW) END,
+        current_setting('audit.user', true)
+    );
+    
+    RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;
+END;
+$$ LANGUAGE plpgsql;
+```
+
+## Performance Considerations
+
+Triggers execute for every row operation. We learned this the hard way when bulk operations started timing out:
+
+```sql
+-- BAD: This trigger fires for every row in a bulk update
+CREATE TRIGGER user_audit_trigger
+    AFTER INSERT OR UPDATE OR DELETE ON users
+    FOR EACH ROW EXECUTE FUNCTION audit_trigger_function();
+
+-- BETTER: Use statement-level triggers for bulk operations  
+CREATE TRIGGER user_audit_trigger_bulk
+    AFTER INSERT OR UPDATE OR DELETE ON users
+    FOR EACH STATEMENT EXECUTE FUNCTION bulk_audit_function();
+```
+
+## Testing Triggers Thoroughly
+
+Triggers can have subtle side effects. Our testing approach:
+
+```sql
+-- Test all operations
+BEGIN;
+    INSERT INTO users (name, email) VALUES ('Test User', 'test@example.com');
+    UPDATE users SET name = 'Updated User' WHERE email = 'test@example.com';
+    DELETE FROM users WHERE email = 'test@example.com';
+    
+    -- Verify audit records
+    SELECT * FROM audit_log WHERE table_name = 'users';
+ROLLBACK;
+```
+
+## Error Handling
+
+Failed triggers can break your application. Always handle exceptions:
+
+```sql
+CREATE OR REPLACE FUNCTION safe_audit_trigger_function()
+RETURNS TRIGGER AS $$
+BEGIN
+    BEGIN
+        -- Audit logic here
+        INSERT INTO audit_log (...) VALUES (...);
+    EXCEPTION WHEN OTHERS THEN
+        -- Log error but don't fail the main operation
+        INSERT INTO error_log (error_message, occurred_at) 
+        VALUES (SQLERRM, NOW());
+    END;
+    
+    RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;
+END;
+$$ LANGUAGE plpgsql;
+```
+
+## Key Takeaways
+
+1. **Keep triggers simple** - Complex business logic belongs in application code
+2. **Test extensively** - Triggers affect every data modification
+3. **Monitor performance** - They can become bottlenecks quickly
+4. **Document everything** - Future developers will thank you
+5. **Have an exit strategy** - Make triggers easy to disable/remove
+
+Triggers are a powerful feature when used correctly. The audit pattern above has served us well across multiple production environments, providing complete change tracking without impacting application performance.

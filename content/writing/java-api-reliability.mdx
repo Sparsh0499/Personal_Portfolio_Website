@@ -1,0 +1,78 @@
+# Building Reliable Java APIs: Lessons from Production
+
+*Posted on March 15, 2024*
+
+After maintaining production APIs at scale for over two years, I've learned that reliability isn't just about writing correct code—it's about anticipating failures and designing systems that gracefully handle them.
+
+## Circuit Breakers and Fallbacks
+
+One of the most critical patterns we implemented was circuit breakers for external service calls. When our geocoding API started experiencing timeouts from a downstream service, we added Hystrix circuit breakers:
+
+```java
+@HystrixCommand(fallbackMethod = "fallbackGeocode")
+public GeocodeResponse geocodeAddress(String address) {
+    return externalService.geocode(address);
+}
+
+public GeocodeResponse fallbackGeocode(String address) {
+    return GeocodeResponse.builder()
+        .confidence(0.0)
+        .status("fallback")
+        .build();
+}
+```
+
+This simple pattern reduced our API timeout errors by 95% and improved user experience significantly.
+
+## Database Connection Management
+
+Production taught me that database connections are precious resources. We moved from basic connection pooling to sophisticated monitoring:
+
+```java
+@Configuration
+public class DatabaseConfig {
+    
+    @Bean
+    public DataSource dataSource() {
+        HikariDataSource dataSource = new HikariDataSource();
+        dataSource.setMaximumPoolSize(20);
+        dataSource.setMinimumIdle(5);
+        dataSource.setConnectionTimeout(30000);
+        dataSource.setLeakDetectionThreshold(60000);
+        return dataSource;
+    }
+}
+```
+
+The leak detection threshold was crucial—it helped us identify and fix several connection leaks that would have caused outages.
+
+## Observability is Key
+
+You can't fix what you can't see. Implementing structured logging and metrics made debugging production issues 10x faster:
+
+```java
+@Timed(value = "geocoding.api.duration")
+@Counted(value = "geocoding.api.requests")
+public ResponseEntity<GeocodeResponse> geocode(@RequestBody GeocodeRequest request) {
+    MDC.put("requestId", UUID.randomUUID().toString());
+    log.info("Processing geocode request for address: {}", 
+             request.getAddress().replaceAll("\\n", ""));
+    
+    try {
+        GeocodeResponse response = geocodingService.process(request);
+        log.info("Successfully processed geocode request");
+        return ResponseEntity.ok(response);
+    } catch (Exception e) {
+        log.error("Failed to process geocode request", e);
+        throw e;
+    } finally {
+        MDC.clear();
+    }
+}
+```
+
+## The Bottom Line
+
+Reliable APIs aren't built overnight. They're the result of constant monitoring, iterative improvements, and learning from failures. The patterns above have served us well in handling millions of requests daily.
+
+Building reliable systems is an ongoing journey, not a destination.
